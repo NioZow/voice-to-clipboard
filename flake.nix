@@ -37,7 +37,7 @@
         # pipeline. Drop it so the wheel works with modern transformers.
         postInstall = ''
           sed -i 's/, grouped_entities=False//g' \
-            "$out/lib/python3.13/site-packages/deepmultilingualpunctuation/punctuationmodel.py"
+            "$out/${python.sitePackages}/deepmultilingualpunctuation/punctuationmodel.py"
         '';
       };
     in {
@@ -76,7 +76,7 @@
         # macOS uses the system `pbcopy`/`osascript`, so no extra inputs there.
         buildInputs =
           [final.portaudio]
-          ++ final.lib.optionals final.stdenv.isLinux [final.wl-clipboard final.dunst];
+          ++ final.lib.optionals final.stdenv.hostPlatform.isLinux [final.wl-clipboard final.dunst];
 
         meta = with final.lib; {
           description = "Local voice transcription to clipboard";
@@ -107,7 +107,7 @@
               pkgs.python3
               pkgs.portaudio
             ]
-            ++ pkgs.lib.optionals pkgs.stdenv.isLinux [
+            ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [
               pkgs.wl-clipboard
               pkgs.dunst
             ];
